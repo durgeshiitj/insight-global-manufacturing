@@ -1,0 +1,16 @@
+[
+ {"part_number":"PN-1001","description":"Drive shaft","process_equipment":["CNC-101","CNC-102"],"drawing_rev":"C","min_cpk":1.33,"characteristics":[
+   {"name":"outer_diameter","unit":"mm","nominal":25.000,"tol_minus":0.013,"tol_plus":0.013,"method":"Micrometer 25-50 mm","critical":true,"sample_plan":"5 pcs per 50"},
+   {"name":"length","unit":"mm","nominal":120.00,"tol_minus":0.10,"tol_plus":0.10,"method":"Height gauge","critical":false,"sample_plan":"3 pcs per 50"},
+   {"name":"surface_roughness_ra","unit":"um","nominal":null,"max":1.6,"method":"Profilometer","critical":false,"sample_plan":"2 pcs per lot"}]},
+ {"part_number":"PN-2002","description":"Stamped bracket","process_equipment":["PRESS-201"],"drawing_rev":"B","min_cpk":1.33,"characteristics":[
+   {"name":"thickness","unit":"mm","nominal":3.00,"tol_minus":0.10,"tol_plus":0.10,"method":"Micrometer","critical":false,"sample_plan":"5 pcs per hour"},
+   {"name":"hole_diameter","unit":"mm","nominal":8.00,"tol_minus":0.05,"tol_plus":0.05,"method":"Pin gauge / CMM","critical":true,"sample_plan":"5 pcs per hour"},
+   {"name":"flatness","unit":"mm","nominal":null,"max":0.20,"method":"Surface plate","critical":false,"sample_plan":"3 pcs per hour"}]},
+ {"part_number":"PN-3003","description":"Molded housing","process_equipment":["INJ-601"],"drawing_rev":"D","min_cpk":1.33,"characteristics":[
+   {"name":"wall_thickness","unit":"mm","nominal":2.50,"tol_minus":0.15,"tol_plus":0.15,"method":"Caliper","critical":true,"sample_plan":"5 pcs per hour"},
+   {"name":"part_weight","unit":"g","nominal":48.0,"tol_minus":0.5,"tol_plus":0.5,"method":"Scale","critical":false,"sample_plan":"every 30 min"}]},
+ {"part_number":"PN-4004","description":"Welded frame","process_equipment":["WELD-401"],"drawing_rev":"A","min_cpk":1.33,"characteristics":[
+   {"name":"weld_leg_length","unit":"mm","nominal":null,"min":4.5,"method":"Weld gauge","critical":true,"sample_plan":"first, last and every 20th part"},
+   {"name":"overall_length","unit":"mm","nominal":600.0,"tol_minus":1.0,"tol_plus":1.0,"method":"Tape / CMM","critical":false,"sample_plan":"1 pc per lot"}]}
+]

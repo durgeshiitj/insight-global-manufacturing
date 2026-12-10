@@ -1,0 +1,18 @@
+[
+ {"id":"MH-0001","equipment_id":"CNC-101","date":"2026-10-05","type":"PM","summary":"Quarterly PM: lubrication, way covers, chiller filter replaced.","technician":"R. Alvarez","downtime_hours":3.0,"parts":["chiller filter"]},
+ {"id":"MH-0002","equipment_id":"CNC-101","date":"2026-07-08","type":"PM","summary":"Quarterly PM: spindle drawbar check, coolant change.","technician":"R. Alvarez","downtime_hours":3.5,"parts":["coolant 20 L"]},
+ {"id":"MH-0003","equipment_id":"CNC-101","date":"2026-05-19","type":"CM","summary":"Replaced tool changer proximity sensor after E130.","technician":"S. Okafor","downtime_hours":2.0,"parts":["prox sensor PS-18"]},
+ {"id":"MH-0004","equipment_id":"CNC-102","date":"2026-09-18","type":"PM","summary":"Quarterly PM completed. Spindle vibration slightly elevated.","technician":"S. Okafor","downtime_hours":3.0,"parts":[]},
+ {"id":"MH-0005","equipment_id":"CNC-102","date":"2026-12-09","type":"CM","summary":"E101 spindle overload recorded twice on 2nd shift. Under investigation.","technician":"R. Alvarez","downtime_hours":1.5,"parts":[]},
+ {"id":"MH-0006","equipment_id":"PRESS-201","date":"2026-10-01","type":"PM","summary":"Hydraulic oil sample taken, return filter replaced, light curtain function test passed.","technician":"T. Nguyen","downtime_hours":4.0,"parts":["return filter HF-40"]},
+ {"id":"MH-0007","equipment_id":"PRESS-201","date":"2026-08-03","type":"PM","summary":"Pump pressure test 2480 psi. Two-hand control test passed.","technician":"T. Nguyen","downtime_hours":4.0,"parts":[]},
+ {"id":"MH-0008","equipment_id":"PRESS-201","date":"2026-06-14","type":"CM","summary":"Replaced leaking cylinder rod seal.","technician":"T. Nguyen","downtime_hours":9.0,"parts":["rod seal kit RS-200"]},
+ {"id":"MH-0009","equipment_id":"CONV-301","date":"2026-11-20","type":"PM","summary":"Belt tension and tracking adjusted, rollers greased.","technician":"S. Okafor","downtime_hours":1.0,"parts":["grease"]},
+ {"id":"MH-0010","equipment_id":"CONV-301","date":"2026-09-02","type":"CM","summary":"Replaced seized idler roller after C302 trips.","technician":"S. Okafor","downtime_hours":2.5,"parts":["idler roller IR-12"]},
+ {"id":"MH-0011","equipment_id":"WELD-401","date":"2026-11-02","type":"PM","summary":"Replaced liner and contact tips, TCP (tool center point) check done.","technician":"R. Alvarez","downtime_hours":2.0,"parts":["liner","contact tips x10"]},
+ {"id":"MH-0012","equipment_id":"COMP-501","date":"2026-08-25","type":"PM","summary":"Oil and oil filter changed, separator element replaced.","technician":"T. Nguyen","downtime_hours":3.0,"parts":["oil 20 L","separator SE-75"]},
+ {"id":"MH-0013","equipment_id":"COMP-501","date":"2026-12-08","type":"CM","summary":"A501 high discharge temperature alert; cooler fins found dirty, cleaning scheduled.","technician":"T. Nguyen","downtime_hours":0.0,"parts":[]},
+ {"id":"MH-0014","equipment_id":"INJ-601","date":"2026-10-28","type":"PM","summary":"Hydraulic filter replaced, check ring inspected, platen parallelism verified.","technician":"S. Okafor","downtime_hours":4.0,"parts":["hydraulic filter HF-22"]},
+ {"id":"MH-0015","equipment_id":"CMM-701","date":"2026-12-09","type":"CM","summary":"M702 raised: lab HVAC fault. CMM released only after 1 hour stabilization.","technician":"R. Alvarez","downtime_hours":6.0,"parts":[]},
+ {"id":"MH-0016","equipment_id":"CMM-701","date":"2026-07-14","type":"PM","summary":"Annual volumetric accuracy check passed. Probe requalified.","technician":"External - Meridian","downtime_hours":8.0,"parts":[]}
+]

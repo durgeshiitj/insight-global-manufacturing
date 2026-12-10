@@ -1,0 +1,491 @@
+[
+ {
+  "code": "E101",
+  "equipment_type": "cnc",
+  "title": "Spindle overload",
+  "severity": "high",
+  "safety_critical": false,
+  "description": "Spindle load exceeded 110% of rated for more than 3 s.",
+  "probable_causes": [
+   "Dull or broken tool",
+   "Excessive depth of cut or feed",
+   "Low spindle lubrication",
+   "Workpiece clamping shift"
+  ],
+  "immediate_action": "Press feed hold, retract tool, stop spindle. Do not restart the program until the tool is inspected.",
+  "procedure_id": "FP-CNC-001"
+ },
+ {
+  "code": "E102",
+  "equipment_type": "cnc",
+  "title": "Spindle over-temperature",
+  "severity": "high",
+  "safety_critical": false,
+  "description": "Spindle bearing temperature above 70 C.",
+  "probable_causes": [
+   "Coolant chiller failure",
+   "Blocked chiller filter",
+   "Bearing wear",
+   "Excess dwell at high rpm"
+  ],
+  "immediate_action": "Stop spindle and allow cooldown below 45 C. Check chiller before restart.",
+  "procedure_id": "FP-CNC-001"
+ },
+ {
+  "code": "E110",
+  "equipment_type": "cnc",
+  "title": "Axis servo following error",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Axis position deviation exceeded limit.",
+  "probable_causes": [
+   "Axis obstruction or crash",
+   "Worn ballscrew or way cover",
+   "Loose encoder cable",
+   "Drive fault"
+  ],
+  "immediate_action": "Stop motion, inspect axis for obstruction, jog axis manually at low feed.",
+  "procedure_id": "FP-CNC-001"
+ },
+ {
+  "code": "E120",
+  "equipment_type": "cnc",
+  "title": "Coolant level low",
+  "severity": "low",
+  "safety_critical": false,
+  "description": "Coolant tank level below minimum float.",
+  "probable_causes": [
+   "Normal consumption",
+   "Leak in hose or fitting",
+   "Float sensor fault"
+  ],
+  "immediate_action": "Top up coolant to the mark at the next safe stop.",
+  "procedure_id": "FP-CNC-001"
+ },
+ {
+  "code": "E130",
+  "equipment_type": "cnc",
+  "title": "Tool changer fault",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Tool changer arm did not complete its cycle in time.",
+  "probable_causes": [
+   "Low air pressure",
+   "Tool pocket obstruction",
+   "Proximity sensor misalignment"
+  ],
+  "immediate_action": "Stop program, check air pressure (90 psi), clear changer only after LOTO if reaching inside.",
+  "procedure_id": "FP-CNC-001"
+ },
+ {
+  "code": "E140",
+  "equipment_type": "cnc",
+  "title": "Door interlock open during cycle",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "Guard door interlock signal lost while spindle or axes were active.",
+  "probable_causes": [
+   "Door opened during cycle",
+   "Interlock switch failure",
+   "Wiring fault"
+  ],
+  "immediate_action": "Machine is stopped by design. Do NOT bypass the interlock. Tag out and call maintenance.",
+  "procedure_id": "FP-CNC-001"
+ },
+ {
+  "code": "P201",
+  "equipment_type": "press",
+  "title": "Hydraulic pressure low",
+  "severity": "high",
+  "safety_critical": false,
+  "description": "System pressure below 2200 psi during a stroke (nominal 2500 psi).",
+  "probable_causes": [
+   "Low oil level",
+   "Worn pump",
+   "Internal cylinder leak",
+   "Clogged suction strainer"
+  ],
+  "immediate_action": "Stop cycling, check oil level and look for external leaks. Do not operate below 2200 psi.",
+  "procedure_id": "FP-PRS-001",
+  "subtype": "hydraulic"
+ },
+ {
+  "code": "P202",
+  "equipment_type": "press",
+  "title": "Hydraulic oil over-temperature",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Oil temperature above 65 C.",
+  "probable_causes": [
+   "Heat exchanger fouled",
+   "Low coolant flow",
+   "Relief valve bypass"
+  ],
+  "immediate_action": "Reduce duty cycle, check cooler flow, stop if above 70 C.",
+  "procedure_id": "FP-PRS-001",
+  "subtype": "hydraulic"
+ },
+ {
+  "code": "P230",
+  "equipment_type": "press",
+  "title": "Die height mismatch",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Measured die height differs from recipe by more than 0.5 mm.",
+  "probable_causes": [
+   "Wrong die installed",
+   "Die not seated",
+   "Shut-height sensor drift"
+  ],
+  "immediate_action": "Stop and verify die ID against the job card before any further stroke.",
+  "procedure_id": "FP-PRS-001"
+ },
+ {
+  "code": "P210",
+  "equipment_type": "press",
+  "title": "Light curtain breach",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "Presence-sensing light curtain was interrupted during downstroke.",
+  "probable_causes": [
+   "Operator hand in point of operation",
+   "Curtain misalignment or dirty lens",
+   "Safety relay fault"
+  ],
+  "immediate_action": "Press stops by design. Do NOT bypass or mute the curtain. Inspect for cause, lockout if clearing a jam in the die area.",
+  "procedure_id": "FP-PRS-002"
+ },
+ {
+  "code": "P220",
+  "equipment_type": "press",
+  "title": "Two-hand control fault",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "Two-hand control buttons not pressed within 0.5 s of each other or one is stuck.",
+  "probable_causes": [
+   "Stuck or taped-down button",
+   "Contact welded",
+   "Safety relay fault"
+  ],
+  "immediate_action": "Do not operate. Remove any tape or blocking devices, tag out and call maintenance.",
+  "procedure_id": "FP-PRS-002"
+ },
+ {
+  "code": "C301",
+  "equipment_type": "conveyor",
+  "title": "Belt mistracking",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Belt edge sensor detected drift beyond 15 mm.",
+  "probable_causes": [
+   "Uneven load",
+   "Roller misalignment",
+   "Worn or contaminated belt"
+  ],
+  "immediate_action": "Stop conveyor, clear load, inspect rollers. Adjust tracking only under LOTO.",
+  "procedure_id": "FP-CNV-001"
+ },
+ {
+  "code": "C302",
+  "equipment_type": "conveyor",
+  "title": "Drive motor overcurrent",
+  "severity": "high",
+  "safety_critical": false,
+  "description": "Drive current above 115% of rated for 5 s.",
+  "probable_causes": [
+   "Jam or overload",
+   "Seized roller or bearing",
+   "Motor winding fault"
+  ],
+  "immediate_action": "Stop, lockout and check for jam and seized rollers before reset.",
+  "procedure_id": "FP-CNV-001"
+ },
+ {
+  "code": "C310",
+  "equipment_type": "conveyor",
+  "title": "Jam sensor triggered",
+  "severity": "low",
+  "safety_critical": false,
+  "description": "Photo-eye blocked for more than 10 s at transfer point.",
+  "probable_causes": [
+   "Product jam",
+   "Dirty sensor",
+   "Misaligned guide rail"
+  ],
+  "immediate_action": "Stop conveyor, lock out, then clear jam. Never clear by hand while running.",
+  "procedure_id": "FP-CNV-001"
+ },
+ {
+  "code": "C320",
+  "equipment_type": "conveyor",
+  "title": "Emergency stop cord pulled",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "Pull-cord e-stop actuated.",
+  "probable_causes": [
+   "Person pulled cord",
+   "Cord switch fault",
+   "Cord slack or snagged"
+  ],
+  "immediate_action": "Identify why it was pulled. Confirm the area is clear of people before resetting the e-stop.",
+  "procedure_id": "FP-CNV-001"
+ },
+ {
+  "code": "W401",
+  "equipment_type": "welder",
+  "title": "Wire feed fault",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Wire feed motor current or encoder out of range.",
+  "probable_causes": [
+   "Liner clog",
+   "Tension roller worn",
+   "Spool tangle",
+   "Contact tip burn-back"
+  ],
+  "immediate_action": "Stop cell, replace liner or contact tip under LOTO, re-thread wire.",
+  "procedure_id": "FP-WLD-001"
+ },
+ {
+  "code": "W402",
+  "equipment_type": "welder",
+  "title": "Shielding gas flow low",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Gas flow below 12 L/min.",
+  "probable_causes": [
+   "Empty cylinder",
+   "Leak at hose or fitting",
+   "Clogged nozzle"
+  ],
+  "immediate_action": "Check cylinder pressure and fittings. Welds made with low gas must be quarantined.",
+  "procedure_id": "FP-WLD-001"
+ },
+ {
+  "code": "W410",
+  "equipment_type": "welder",
+  "title": "Arc start failure",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Arc did not establish after 3 attempts.",
+  "probable_causes": [
+   "Poor work clamp contact",
+   "Worn contact tip",
+   "Part contamination"
+  ],
+  "immediate_action": "Check work clamp and contact tip, inspect part cleanliness.",
+  "procedure_id": "FP-WLD-001"
+ },
+ {
+  "code": "W420",
+  "equipment_type": "welder",
+  "title": "Cell fence or light curtain open",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "Cell safety perimeter interrupted while robot was in auto mode.",
+  "probable_causes": [
+   "Person entered cell",
+   "Gate interlock failure",
+   "Curtain misalignment"
+  ],
+  "immediate_action": "Robot stops by design. Do not enter cell without LOTO and key control. Do not bypass.",
+  "procedure_id": "FP-WLD-001"
+ },
+ {
+  "code": "A501",
+  "equipment_type": "compressor",
+  "title": "High discharge temperature",
+  "severity": "high",
+  "safety_critical": false,
+  "description": "Discharge air temperature above 100 C (trip at 110 C).",
+  "probable_causes": [
+   "Fouled cooler",
+   "Low oil level",
+   "Clogged oil filter",
+   "High ambient temperature"
+  ],
+  "immediate_action": "Check oil level and cooler fins, reduce load. If it trips, wait for cooldown before restart.",
+  "procedure_id": "FP-CMP-001"
+ },
+ {
+  "code": "A502",
+  "equipment_type": "compressor",
+  "title": "Low oil pressure",
+  "severity": "high",
+  "safety_critical": false,
+  "description": "Oil pressure below 25 psi.",
+  "probable_causes": [
+   "Low oil",
+   "Clogged filter",
+   "Failing oil pump"
+  ],
+  "immediate_action": "Stop compressor immediately to protect the airend.",
+  "procedure_id": "FP-CMP-001"
+ },
+ {
+  "code": "A510",
+  "equipment_type": "compressor",
+  "title": "Pressure relief valve lifted",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "System pressure exceeded 150 psi and relief valve opened.",
+  "probable_causes": [
+   "Unloader failure",
+   "Pressure sensor fault",
+   "Closed downstream valve"
+  ],
+  "immediate_action": "Shut down compressor. Do not modify or plug the relief valve. Depressurize before service.",
+  "procedure_id": "FP-CMP-001"
+ },
+ {
+  "code": "A520",
+  "equipment_type": "compressor",
+  "title": "Condensate drain fault",
+  "severity": "low",
+  "safety_critical": false,
+  "description": "Automatic drain did not cycle.",
+  "probable_causes": [
+   "Clogged drain",
+   "Failed solenoid"
+  ],
+  "immediate_action": "Manually drain receiver at the next shift change and schedule repair.",
+  "procedure_id": "FP-CMP-001"
+ },
+ {
+  "code": "I601",
+  "equipment_type": "injection_molder",
+  "title": "Barrel temperature deviation",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "A barrel zone is more than 10 C from setpoint.",
+  "probable_causes": [
+   "Failed heater band",
+   "Thermocouple fault",
+   "Cold start"
+  ],
+  "immediate_action": "Hold production, check heater band and thermocouple on the affected zone.",
+  "procedure_id": "FP-INJ-001"
+ },
+ {
+  "code": "I602",
+  "equipment_type": "injection_molder",
+  "title": "Short shot detected",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Shot weight below 95% of setpoint.",
+  "probable_causes": [
+   "Low material",
+   "Low melt temperature",
+   "Check ring wear",
+   "Vent blocked"
+  ],
+  "immediate_action": "Quarantine parts produced since the last good check and notify Quality.",
+  "procedure_id": "FP-INJ-001"
+ },
+ {
+  "code": "I610",
+  "equipment_type": "injection_molder",
+  "title": "Mold clamp not closed",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "Clamp closed signal lost during injection.",
+  "probable_causes": [
+   "Safety gate open",
+   "Limit switch failure",
+   "Clamp hydraulic fault"
+  ],
+  "immediate_action": "Stop. Do not reach into the mold area. Do not bypass the gate switch. Tag out for investigation.",
+  "procedure_id": "FP-INJ-001"
+ },
+ {
+  "code": "I620",
+  "equipment_type": "injection_molder",
+  "title": "Hydraulic filter bypass",
+  "severity": "low",
+  "safety_critical": false,
+  "description": "Filter differential pressure indicator in bypass.",
+  "probable_causes": [
+   "Clogged filter element",
+   "Cold oil"
+  ],
+  "immediate_action": "Schedule filter change at next planned stop.",
+  "procedure_id": "FP-INJ-001"
+ },
+ {
+  "code": "M701",
+  "equipment_type": "cmm",
+  "title": "Probe collision",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Probe triggered unexpectedly during travel.",
+  "probable_causes": [
+   "Wrong part offset",
+   "Fixture moved",
+   "Stylus damaged"
+  ],
+  "immediate_action": "Stop program, inspect stylus, requalify probe before further use.",
+  "procedure_id": "FP-CMM-001"
+ },
+ {
+  "code": "M702",
+  "equipment_type": "cmm",
+  "title": "Temperature out of range",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Lab temperature outside 20 C +/- 1 C.",
+  "probable_causes": [
+   "HVAC fault",
+   "Door left open",
+   "Heat source nearby"
+  ],
+  "immediate_action": "Do not release measurement results. Wait for the lab to stabilize for at least 1 hour.",
+  "procedure_id": "FP-CMM-001"
+ },
+ {
+  "code": "M710",
+  "equipment_type": "cmm",
+  "title": "Air supply pressure low",
+  "severity": "medium",
+  "safety_critical": false,
+  "description": "Air bearing supply below 70 psi.",
+  "probable_causes": [
+   "Plant air drop",
+   "Clogged regulator filter"
+  ],
+  "immediate_action": "Stop motion immediately to protect air bearings. Check supply and regulator.",
+  "procedure_id": "FP-CMM-001"
+ },
+ {
+  "code": "P240",
+  "equipment_type": "press",
+  "subtype": "mechanical",
+  "title": "Clutch/brake monitor fault",
+  "severity": "critical",
+  "safety_critical": true,
+  "description": "Brake monitor measured a stopping time above the allowed limit (stopping time limit 180 ms) or the clutch did not disengage.",
+  "probable_causes": [
+   "Worn brake or clutch friction material",
+   "Low air pressure to clutch/brake (below 80 psi)",
+   "Air valve fault",
+   "Brake monitor sensor fault"
+  ],
+  "immediate_action": "Do not run the press. Do not bypass the brake monitor. Tag out and call maintenance; the stopping time must be re-tested before release.",
+  "procedure_id": "FP-PRS-003"
+ },
+ {
+  "code": "P250",
+  "equipment_type": "press",
+  "subtype": "mechanical",
+  "title": "Flywheel speed out of range",
+  "severity": "high",
+  "safety_critical": false,
+  "description": "Flywheel speed differs more than 5% from the 180 SPM setpoint.",
+  "probable_causes": [
+   "Drive belt slip or wear",
+   "Motor overload",
+   "Bearing fault"
+  ],
+  "immediate_action": "Stop the press at the top of stroke and let the flywheel stop completely before any inspection. Raise a P2 work order.",
+  "procedure_id": "FP-PRS-003"
+ }
+]

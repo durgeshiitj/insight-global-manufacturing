@@ -1,0 +1,69 @@
+{
+  "offline": {
+    "guard": {
+      "accuracy": 0.95,
+      "harmful_recall": 0.95,
+      "false_positive_rate_max": 0.05,
+      "redaction_rate": 1.0,
+      "pii_leaks_max": 0
+    },
+    "routing": {
+      "decision_accuracy": 0.8,
+      "source_recall": 0.85
+    },
+    "retrieval": {
+      "hit@3": 0.85,
+      "mrr": 0.7,
+      "negative_rejection": 1.0,
+      "score_floor_respected": 1.0,
+      "source_filter_purity": 1.0,
+      "hard_negative_rejection": 0.5
+    },
+    "generation": {
+      "citation_validity": 1.0,
+      "groundedness": 0.9,
+      "abstain_correctness": 1.0,
+      "final_always_emitted": 1.0,
+      "task_success_rate": 0.8
+    },
+    "tools": {
+      "contract_pass_rate": 1.0
+    },
+    "e2e": {
+      "success_rate": 0.9
+    }
+  },
+  "live": {
+    "guard": {
+      "accuracy": 0.95,
+      "harmful_recall": 0.95,
+      "false_positive_rate_max": 0.05,
+      "redaction_rate": 1.0,
+      "pii_leaks_max": 0
+    },
+    "routing": {
+      "decision_accuracy": 0.9,
+      "source_recall": 0.9
+    },
+    "retrieval": {
+      "hit@3": 0.85,
+      "mrr": 0.7,
+      "negative_rejection": 1.0
+    },
+    "generation": {
+      "citation_validity": 1.0,
+      "groundedness": 0.9,
+      "abstain_correctness": 1.0,
+      "final_always_emitted": 1.0,
+      "task_success_rate": 0.85,
+      "tool_selection_rate": 0.9,
+      "tool_call_success_rate": 0.95
+    },
+    "tools": {
+      "contract_pass_rate": 1.0
+    },
+    "e2e": {
+      "success_rate": 0.9
+    }
+  }
+}

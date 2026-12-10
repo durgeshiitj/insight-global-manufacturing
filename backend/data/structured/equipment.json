@@ -1,0 +1,239 @@
+[
+ {
+  "id": "CNC-101",
+  "name": "Vertical Machining Center 1",
+  "type": "cnc",
+  "line": "Line A",
+  "location": "Bay 1",
+  "manufacturer": "Hartwell",
+  "model": "VM-4",
+  "status": "running",
+  "criticality": "high",
+  "install_date": "2019-03-12",
+  "runtime_hours": 28410,
+  "pm_interval_days": 90,
+  "last_pm": "2026-10-05",
+  "next_pm_due": "2027-01-03",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "coolant pump",
+   "pneumatic 90 psi"
+  ],
+  "open_faults": []
+ },
+ {
+  "id": "CNC-102",
+  "name": "Vertical Machining Center 2",
+  "type": "cnc",
+  "line": "Line A",
+  "location": "Bay 1",
+  "manufacturer": "Hartwell",
+  "model": "VM-4",
+  "status": "fault",
+  "criticality": "high",
+  "install_date": "2020-06-22",
+  "runtime_hours": 22980,
+  "pm_interval_days": 90,
+  "last_pm": "2026-09-18",
+  "next_pm_due": "2026-12-17",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "coolant pump",
+   "pneumatic 90 psi"
+  ],
+  "open_faults": [
+   "E101"
+  ]
+ },
+ {
+  "id": "PRESS-201",
+  "name": "200-Ton Hydraulic Press",
+  "type": "press",
+  "line": "Line B",
+  "location": "Bay 2",
+  "manufacturer": "Ornex",
+  "model": "HP-200",
+  "status": "running",
+  "criticality": "critical",
+  "install_date": "2017-11-02",
+  "runtime_hours": 41250,
+  "pm_interval_days": 60,
+  "last_pm": "2026-10-01",
+  "next_pm_due": "2026-11-30",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "hydraulic 2500 psi",
+   "gravity (ram/die)",
+   "pneumatic 90 psi"
+  ],
+  "open_faults": [],
+  "subtype": "hydraulic"
+ },
+ {
+  "id": "CONV-301",
+  "name": "Main Assembly Conveyor",
+  "type": "conveyor",
+  "line": "Line C",
+  "location": "Bay 3",
+  "manufacturer": "Belton",
+  "model": "BC-12",
+  "status": "running",
+  "criticality": "medium",
+  "install_date": "2018-08-15",
+  "runtime_hours": 52100,
+  "pm_interval_days": 30,
+  "last_pm": "2026-11-20",
+  "next_pm_due": "2026-12-20",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "stored tension (belt)"
+  ],
+  "open_faults": []
+ },
+ {
+  "id": "WELD-401",
+  "name": "Robotic Welding Cell",
+  "type": "welder",
+  "line": "Line D",
+  "location": "Bay 4",
+  "manufacturer": "Kestrel",
+  "model": "RW-6",
+  "status": "idle",
+  "criticality": "high",
+  "install_date": "2021-02-09",
+  "runtime_hours": 15730,
+  "pm_interval_days": 45,
+  "last_pm": "2026-11-02",
+  "next_pm_due": "2026-12-17",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "shielding gas",
+   "pneumatic 90 psi"
+  ],
+  "open_faults": []
+ },
+ {
+  "id": "COMP-501",
+  "name": "Plant Air Compressor",
+  "type": "compressor",
+  "line": "Utilities",
+  "location": "Compressor Room",
+  "manufacturer": "Norvane",
+  "model": "RS-75",
+  "status": "running",
+  "criticality": "critical",
+  "install_date": "2016-05-30",
+  "runtime_hours": 61800,
+  "pm_interval_days": 90,
+  "last_pm": "2026-08-25",
+  "next_pm_due": "2026-11-23",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "stored air 125 psi"
+  ],
+  "open_faults": [
+   "A501"
+  ]
+ },
+ {
+  "id": "INJ-601",
+  "name": "Injection Molding Press",
+  "type": "injection_molder",
+  "line": "Line E",
+  "location": "Bay 5",
+  "manufacturer": "Tolland",
+  "model": "IM-150",
+  "status": "running",
+  "criticality": "high",
+  "install_date": "2020-01-20",
+  "runtime_hours": 30640,
+  "pm_interval_days": 60,
+  "last_pm": "2026-10-28",
+  "next_pm_due": "2026-12-27",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "hydraulic 2000 psi",
+   "barrel heat (up to 260 C)",
+   "cooling water"
+  ],
+  "open_faults": []
+ },
+ {
+  "id": "CMM-701",
+  "name": "Coordinate Measuring Machine",
+  "type": "cmm",
+  "line": "Quality Lab",
+  "location": "Metrology Lab",
+  "manufacturer": "Meridian",
+  "model": "CM-900",
+  "status": "maintenance",
+  "criticality": "medium",
+  "install_date": "2022-04-11",
+  "runtime_hours": 9120,
+  "pm_interval_days": 180,
+  "last_pm": "2026-07-14",
+  "next_pm_due": "2027-01-10",
+  "loto_required": false,
+  "energy_sources": [
+   "electrical 120V",
+   "pneumatic 80 psi"
+  ],
+  "open_faults": [
+   "M702"
+  ]
+ },
+ {
+  "id": "PRESS-202",
+  "name": "60-Ton Mechanical Power Press",
+  "type": "press",
+  "subtype": "mechanical",
+  "line": "Line B",
+  "location": "Bay 2",
+  "manufacturer": "Dalton",
+  "model": "MP-60",
+  "status": "running",
+  "criticality": "high",
+  "install_date": "2015-09-14",
+  "runtime_hours": 47800,
+  "pm_interval_days": 60,
+  "last_pm": "2026-11-10",
+  "next_pm_due": "2027-01-09",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "flywheel (stored rotational energy)",
+   "gravity (ram/die)",
+   "pneumatic 90 psi (clutch/brake)"
+  ],
+  "open_faults": []
+ },
+ {
+  "id": "COMP-502",
+  "name": "Standby Air Compressor",
+  "type": "compressor",
+  "line": "Utilities",
+  "location": "Compressor Room",
+  "manufacturer": "Norvane",
+  "model": "RS-50",
+  "status": "idle",
+  "criticality": "high",
+  "install_date": "2022-08-01",
+  "runtime_hours": 6400,
+  "pm_interval_days": 90,
+  "last_pm": "2026-10-12",
+  "next_pm_due": "2027-01-10",
+  "loto_required": true,
+  "energy_sources": [
+   "electrical 480V",
+   "stored air 125 psi"
+  ],
+  "open_faults": []
+ }
+]

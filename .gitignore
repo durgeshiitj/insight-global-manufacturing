@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+.venv/
+.env
+.store/
+*.sqlite
+*.tsbuildinfo
+.pytest_cache/

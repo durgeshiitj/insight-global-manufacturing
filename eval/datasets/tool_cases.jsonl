@@ -1,0 +1,33 @@
+{"tool":"get_equipment_status","args":{"equipment_id":"CNC-101"},"ok":true}
+{"tool":"get_equipment_status","args":{"equipment_id":"cnc-101"},"ok":true,"note":"id normalisation"}
+{"tool":"get_equipment_status","args":{"equipment_id":"NOPE-999"},"ok":false,"code":"NOT_FOUND"}
+{"tool":"get_equipment_status","args":{},"ok":false,"code":"INVALID_INPUT"}
+{"tool":"get_equipment_status","args":{"equipment_id":"CNC-101","extra":1},"ok":false,"code":"INVALID_INPUT"}
+{"tool":"list_equipment","args":{"status":"fault"},"ok":true}
+{"tool":"get_maintenance_history","args":{"equipment_id":"CNC-101","limit":2},"ok":true}
+{"tool":"get_maintenance_history","args":{"equipment_id":"CNC-101","limit":true},"ok":false,"code":"INVALID_INPUT"}
+{"tool":"pm_due_report","args":{"within_days":30},"ok":true}
+{"tool":"lookup_error_code","args":{"code":"E101"},"ok":true}
+{"tool":"lookup_error_code","args":{"code":"E999"},"ok":false,"code":"NOT_FOUND"}
+{"tool":"list_error_codes","args":{"safety_critical":true},"ok":true}
+{"tool":"list_documents","args":{"source":"safety"},"ok":true}
+{"tool":"get_document","args":{"doc_id":"SOP-SAF-001"},"ok":true}
+{"tool":"get_document","args":{"doc_id":"SOP-XXX-999"},"ok":false,"code":"NOT_FOUND"}
+{"tool":"search_documents","args":{"query":"lockout"},"ok":true}
+{"tool":"get_compliance","args":{"query":"lockout"},"ok":true}
+{"tool":"get_inspection_spec","args":{"part_number":"PN-1001"},"ok":true}
+{"tool":"check_measurement","args":{"part_number":"PN-1001","characteristic":"outer_diameter","value":25.0},"ok":true}
+{"tool":"check_measurement","args":{"part_number":"PN-1001","characteristic":"outer_diameter","value":25.5},"ok":true,"data_contains":["\"in_spec\": false","out of specification"],"note":"out-of-tolerance must be flagged, never accepted"}
+{"tool":"calculate_cpk","args":{"part_number":"PN-1001","characteristic":"outer_diameter","values":[25.001,24.999,25.002,25.0,24.998,25.001]},"ok":true}
+{"tool":"calculate_cpk","args":{"part_number":"PN-1001","characteristic":"outer_diameter","values":[25.0,25.1]},"ok":false,"code":"INVALID_INPUT"}
+{"tool":"create_work_order","args":{"equipment_id":"PRESS-201","title":"Hydraulic leak","description":"Hose leaking at the ram","priority":"P2"},"ok":true,"writes":true,"data_contains":["pending_approval"]}
+{"tool":"create_work_order","args":{"equipment_id":"PRESS-201","title":"Hydraulic leak","description":"Hose leaking at the ram","priority":"P9"},"ok":false,"code":"INVALID_INPUT","writes":true}
+{"tool":"create_work_order","args":{"equipment_id":"NOPE-1","title":"Hydraulic leak","description":"Hose leaking at the ram"},"ok":false,"code":"NOT_FOUND","writes":true}
+{"tool":"decide_work_order","args":{"work_order_id":"WO-DOESNOTEXIST","decision":"approve","approver":"eval"},"ok":false,"code":"NOT_FOUND","writes":true}
+{"tool":"no_such_tool","args":{},"ok":false}
+{"tool": "resolve_equipment", "args": {"query": "press"}, "ok": true, "note": "ambiguous: must list several machines, never pick one"}
+{"tool": "resolve_equipment", "args": {"query": "hydraulic press"}, "ok": true, "note": "unique -> PRESS-201 with an assumption to state"}
+{"tool": "resolve_equipment", "args": {"query": "PRESS-202"}, "ok": true, "note": "exact id"}
+{"tool": "resolve_equipment", "args": {"query": "x"}, "ok": false, "code": "INVALID_INPUT"}
+{"tool": "resolve_equipment", "args": {}, "ok": false, "code": "INVALID_INPUT"}
+{"tool": "check_measurement", "args": {"part_number": "PN-1001", "characteristic": "outer_diameter", "value": true}, "ok": false, "code": "INVALID_INPUT", "note": "bool is not a number"}

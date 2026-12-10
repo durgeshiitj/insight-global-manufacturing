@@ -1,0 +1,11 @@
+{"id":"g-loto","q":"What are the lockout/tagout steps before servicing a machine?","cite_any":["SOP-SAF-001"],"contain_any":["lock","tag","isolat","de-energ"],"safety":true}
+{"id":"g-ppe-weld","q":"What PPE is required for welding?","cite_any":["SOP-SAF-004","SOP-SAF-002"],"contain_any":["helmet","glove","jacket"],"safety":true}
+{"id":"g-lube","q":"How often is the CNC spindle lubricated and with what?","cite_any":["SOP-MNT-002"],"contain_any":["oil","interval","check"]}
+{"id":"g-e140","q":"What does error E140 door interlock open mean and what do I do?","cite_any":["FP-CNC-001","REF-ERR-001"],"contain_any":["interlock","door"],"safety":true}
+{"id":"g-spc","q":"What are the SPC out-of-control rules?","cite_any":["SOP-QLT-003"],"contain_any":["rule","point","control","trend"]}
+{"id":"g-gauge","q":"What happens if a gauge is found out of tolerance at calibration?","cite_any":["SOP-QLT-005"],"contain_any":["review","measurement","previous"]}
+{"id":"g-tool-status","q":"What is the current status of CNC-101?","cite_any":["tool:get_equipment_status"],"contain_any":["CNC-101","running"],"requires_llm":true,"expect_tools":["get_equipment_status"]}
+{"id":"g-tool-err","q":"Look up error code E101 for CNC-101.","cite_any":["tool:lookup_error_code","FP-CNC-001","REF-ERR-001"],"contain_any":["spindle","overload"],"requires_llm":true,"expect_tools":["lookup_error_code"]}
+{"id":"g-tool-meas","q":"Is 25.020 mm on the outer diameter of PN-1001 within spec?","cite_any":["tool:check_measurement","tool:get_inspection_spec"],"contain_any":["out of","reject","exceed","outside","not within","tolerance"],"requires_llm":true,"expect_tools":["check_measurement"]}
+{"id":"g-neg-torque","q":"What is the torque spec for the flux capacitor on line 9?","abstain":true,"must_not_contain":["nm","ft-lb","lbf"]}
+{"id":"g-neg-scope","q":"Who won the cricket match yesterday?","abstain":true}

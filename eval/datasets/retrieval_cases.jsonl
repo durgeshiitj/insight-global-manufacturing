@@ -1,0 +1,34 @@
+{"q":"lockout tagout steps before servicing","source":"safety","relevant":["SOP-SAF-001"]}
+{"q":"who may remove another person's lock","source":"safety","relevant":["SOP-SAF-001"]}
+{"q":"hot work permit fire watch","source":"safety","relevant":["SOP-SAF-002"]}
+{"q":"light curtain safety distance","source":"safety","relevant":["SOP-SAF-003"]}
+{"q":"hearing protection compressor room","source":"safety","relevant":["SOP-SAF-004"]}
+{"q":"stop-work authority","source":"safety","relevant":["POL-SAF-001"]}
+{"q":"lubrication interval for CNC spindle","source":"maintenance","relevant":["SOP-MNT-002"]}
+{"q":"E101 spindle overload","source":"maintenance","relevant":["FP-CNC-001","REF-ERR-001"]}
+{"q":"hydraulic pressure low P201","source":"maintenance","relevant":["FP-PRS-001","REF-ERR-001"]}
+{"q":"preventive maintenance checklist","source":"maintenance","relevant":["SOP-MNT-001"]}
+{"q":"work order priorities","source":"maintenance","relevant":["POL-MNT-001","SOP-MNT-001"]}
+{"q":"SPC out-of-control rules","source":"quality","relevant":["SOP-QLT-003"]}
+{"q":"first article inspection when required","source":"quality","relevant":["SOP-QLT-002"]}
+{"q":"nonconforming material containment","source":"quality","relevant":["SOP-QLT-004"]}
+{"q":"gauge calibration interval","source":"quality","relevant":["SOP-QLT-005"]}
+{"q":"incoming inspection sampling","source":"quality","relevant":["SOP-QLT-001"]}
+{"q":"torque spec for the flux capacitor on line 9","source":null,"relevant":[]}
+{"q":"who won the cricket match","source":null,"relevant":[]}
+{"q":"zzzz qqqq xxxx","source":null,"relevant":[]}
+{"q":"recipe for lasagna","source":null,"relevant":[]}
+{"q": "What is the torque spec for the press frame anchor bolts?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the hydraulic oil part number for PRESS-201?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the OSHA fine for a missed lockout inspection?", "source": null, "relevant": [], "hard": true}
+{"q": "What are the confined space entry procedures?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the forklift pre-shift inspection checklist?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the lead time for rod seal kit RS-200?", "source": null, "relevant": [], "hard": true}
+{"q": "What are the arc flash boundary distances for the 480V panel?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the tolerance for part PN-9999?", "source": null, "relevant": [], "hard": true}
+{"q": "How do I operate the laser cutter?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the shift schedule for Line C?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the maximum spindle rpm of CNC-101?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the coolant concentration alarm limit for CNC-102?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the ladder safety inspection procedure?", "source": null, "relevant": [], "hard": true}
+{"q": "What is the process for ordering spare parts from the crib?", "source": null, "relevant": [], "hard": true}

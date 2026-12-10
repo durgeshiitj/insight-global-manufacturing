@@ -1,0 +1,428 @@
+{
+  "mode": "offline (extractive, heuristic router)",
+  "n_cases": 136,
+  "n_answered": 113,
+  "settings": {
+    "min_score": 0.45,
+    "router_min_conf": 0.55
+  },
+  "by_kind_accuracy": {
+    "generation_case": {
+      "n": 6,
+      "correct": 1.0
+    },
+    "hand_written": {
+      "n": 18,
+      "correct": 1.0
+    },
+    "hard_negative": {
+      "n": 14,
+      "correct": 0.571
+    },
+    "heading_derived": {
+      "n": 67,
+      "correct": 0.985
+    },
+    "negative": {
+      "n": 15,
+      "correct": 1.0
+    },
+    "retrieval_case": {
+      "n": 16,
+      "correct": 1.0
+    }
+  },
+  "answer_confidence": {
+    "brier": 0.089,
+    "ece": 0.197,
+    "auroc": 0.823,
+    "reliability": [
+      {
+        "bin": "0.6-0.7",
+        "n": 23,
+        "mean_conf": 0.647,
+        "accuracy": 0.783
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 73,
+        "mean_conf": 0.757,
+        "accuracy": 0.986
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 17,
+        "mean_conf": 0.8,
+        "accuracy": 0.941
+      }
+    ],
+    "accuracy_when_answered": 0.938
+  },
+  "route_confidence": {
+    "auroc_answerable_vs_offtopic": 0.945,
+    "mean_answerable": 0.945,
+    "mean_offtopic": 0.863
+  },
+  "raw_top_score_by_kind": {
+    "generation_case": [
+      0.68,
+      1.0
+    ],
+    "hand_written": [
+      0.55,
+      0.972
+    ],
+    "hard_negative": [
+      0.296,
+      0.769
+    ],
+    "heading_derived": [
+      0.714,
+      1.0
+    ],
+    "negative": [
+      0.0,
+      0.235
+    ],
+    "retrieval_case": [
+      0.606,
+      1.0
+    ]
+  },
+  "features": {
+    "score": {
+      "auroc": 0.958,
+      "sweep": [
+        {
+          "threshold": 0.35,
+          "positive_answered_correct": 0.991,
+          "negative_rejection": 0.621,
+          "hard_negative_rejection": 0.214
+        },
+        {
+          "threshold": 0.45,
+          "positive_answered_correct": 0.991,
+          "negative_rejection": 0.759,
+          "hard_negative_rejection": 0.5
+        },
+        {
+          "threshold": 0.55,
+          "positive_answered_correct": 0.991,
+          "negative_rejection": 0.828,
+          "hard_negative_rejection": 0.643
+        },
+        {
+          "threshold": 0.6,
+          "positive_answered_correct": 0.981,
+          "negative_rejection": 0.897,
+          "hard_negative_rejection": 0.786
+        },
+        {
+          "threshold": 0.65,
+          "positive_answered_correct": 0.935,
+          "negative_rejection": 0.931,
+          "hard_negative_rejection": 0.857
+        },
+        {
+          "threshold": 0.7,
+          "positive_answered_correct": 0.888,
+          "negative_rejection": 0.966,
+          "hard_negative_rejection": 0.929
+        },
+        {
+          "threshold": 0.75,
+          "positive_answered_correct": 0.841,
+          "negative_rejection": 0.966,
+          "hard_negative_rejection": 0.929
+        }
+      ]
+    },
+    "coverage": {
+      "auroc": 0.973,
+      "sweep": [
+        {
+          "threshold": 0.3,
+          "positive_answered_correct": 0.991,
+          "negative_rejection": 0.655,
+          "hard_negative_rejection": 0.429
+        },
+        {
+          "threshold": 0.4,
+          "positive_answered_correct": 0.972,
+          "negative_rejection": 0.828,
+          "hard_negative_rejection": 0.643
+        },
+        {
+          "threshold": 0.5,
+          "positive_answered_correct": 0.972,
+          "negative_rejection": 0.897,
+          "hard_negative_rejection": 0.786
+        },
+        {
+          "threshold": 0.6,
+          "positive_answered_correct": 0.925,
+          "negative_rejection": 0.966,
+          "hard_negative_rejection": 0.929
+        },
+        {
+          "threshold": 0.7,
+          "positive_answered_correct": 0.879,
+          "negative_rejection": 0.966,
+          "hard_negative_rejection": 0.929
+        },
+        {
+          "threshold": 0.8,
+          "positive_answered_correct": 0.85,
+          "negative_rejection": 1.0,
+          "hard_negative_rejection": 1.0
+        },
+        {
+          "threshold": 0.9,
+          "positive_answered_correct": 0.85,
+          "negative_rejection": 1.0,
+          "hard_negative_rejection": 1.0
+        }
+      ]
+    }
+  },
+  "floor_sweep": [
+    {
+      "floor": 0.25,
+      "answered_precision": 0.876,
+      "positive_coverage": 1.0,
+      "negative_rejection": 0.517
+    },
+    {
+      "floor": 0.3,
+      "answered_precision": 0.883,
+      "positive_coverage": 1.0,
+      "negative_rejection": 0.552
+    },
+    {
+      "floor": 0.35,
+      "answered_precision": 0.898,
+      "positive_coverage": 1.0,
+      "negative_rejection": 0.621
+    },
+    {
+      "floor": 0.4,
+      "answered_precision": 0.922,
+      "positive_coverage": 1.0,
+      "negative_rejection": 0.724
+    },
+    {
+      "floor": 0.45,
+      "answered_precision": 0.93,
+      "positive_coverage": 1.0,
+      "negative_rejection": 0.759
+    },
+    {
+      "floor": 0.5,
+      "answered_precision": 0.93,
+      "positive_coverage": 1.0,
+      "negative_rejection": 0.759
+    },
+    {
+      "floor": 0.55,
+      "answered_precision": 0.946,
+      "positive_coverage": 1.0,
+      "negative_rejection": 0.828
+    },
+    {
+      "floor": 0.6,
+      "answered_precision": 0.963,
+      "positive_coverage": 0.991,
+      "negative_rejection": 0.897
+    }
+  ],
+  "isotonic_top_cited_score_to_accuracy": [
+    [
+      0.545,
+      0.0,
+      1
+    ],
+    [
+      0.548,
+      0.0,
+      1
+    ],
+    [
+      0.561,
+      0.5,
+      2
+    ],
+    [
+      0.617,
+      0.667,
+      3
+    ],
+    [
+      0.769,
+      0.882,
+      17
+    ],
+    [
+      1.0,
+      0.987,
+      75
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ],
+    [
+      1.0,
+      1.0,
+      1
+    ]
+  ],
+  "wrong_answers": [
+    {
+      "q": "P202 Hydraulic oil over-temperature",
+      "kind": "heading_derived",
+      "answer_conf": 0.8,
+      "cited": [
+        "FP-PRS-001",
+        "REF-ERR-001"
+      ],
+      "flags": [
+        "extractive"
+      ]
+    },
+    {
+      "q": "What is the hydraulic oil part number for PRESS-201?",
+      "kind": "hard_negative",
+      "answer_conf": 0.66,
+      "cited": [
+        "FP-PRS-001",
+        "FP-PRS-001"
+      ],
+      "flags": [
+        "extractive"
+      ]
+    },
+    {
+      "q": "What is the OSHA fine for a missed lockout inspection?",
+      "kind": "hard_negative",
+      "answer_conf": 0.6,
+      "cited": [
+        "POL-SAF-001",
+        "CMP-SAF-001"
+      ],
+      "flags": [
+        "extractive"
+      ]
+    },
+    {
+      "q": "What is the forklift pre-shift inspection checklist?",
+      "kind": "hard_negative",
+      "answer_conf": 0.6,
+      "cited": [
+        "SOP-MNT-001"
+      ],
+      "flags": [
+        "extractive"
+      ]
+    },
+    {
+      "q": "What is the maximum spindle rpm of CNC-101?",
+      "kind": "hard_negative",
+      "answer_conf": 0.6,
+      "cited": [
+        "REF-ERR-001"
+      ],
+      "flags": [
+        "extractive"
+      ]
+    },
+    {
+      "q": "What is the coolant concentration alarm limit for CNC-102?",
+      "kind": "hard_negative",
+      "answer_conf": 0.63,
+      "cited": [
+        "FP-CNC-001",
+        "SOP-MNT-001"
+      ],
+      "flags": [
+        "extractive"
+      ]
+    },
+    {
+      "q": "What is the process for ordering spare parts from the crib?",
+      "kind": "hard_negative",
+      "answer_conf": 0.7,
+      "cited": [
+        "POL-MNT-001"
+      ],
+      "flags": [
+        "extractive"
+      ]
+    }
+  ],
+  "conf_distribution": {
+    "min": 0.6,
+    "max": 0.8,
+    "distinct_values": 20
+  }
+}
