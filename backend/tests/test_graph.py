@@ -468,3 +468,36 @@ def test_clarifying_question_is_allowed_without_citation_but_claims_are_not(clie
     fake_llm([AIMessage(content="Grease them every 40 hours with lithium grease. Which press?")])  # a claim hidden inside a question
     f2 = ask(client, ask_q)["final"]
     assert "abstained" in f2["flags"] and "40 hours" not in f2["text"]
+
+
+def test_index_recovers_when_another_process_rebuilds_the_collections():
+    """Regression: a long-running server's Chroma handles went stale after a second process rebuilt the store,
+    and every search raised NotFoundError (=> 'couldn't verify' for every question)."""
+    import chromadb
+
+    from app.rag.index import Index
+
+    ix = Index().ensure_ready()  # fresh index in this test's tmp store
+    before = ix.search("lockout tagout steps", ["safety"], 3)
+    assert before and not ix.degraded
+    other = chromadb.PersistentClient(path=str(settings.store_dir / "chroma"))
+    other.delete_collection("docs_safety")  # what a rebuild in another process does
+    after = ix.search("lockout tagout steps", ["safety"], 3)
+    assert after and after[0]["doc_id"] == before[0]["doc_id"] and after[0]["dense"] is not None  # recovered, still vector search
+
+
+def test_number_grounding_accepts_json_unit_keys_but_not_invented_values():
+    from app.guardrails import ungrounded_numbers as u
+
+    ev = '{"state": "ok", "days_until_due": 24, "max_torque": "40 Nm"}'
+    assert u("PM is due in 24 days", ev) == []  # unit lives in the JSON key
+    assert u("PM is due in 25 days", ev) and u("Torque to 24 Nm", ev) and u("Torque to 55 Nm", ev)
+
+
+def test_profile_statement_is_saved_even_with_thread_history_and_a_question_is_not_hijacked(client):
+    tid = ask(client, "What is the lockout procedure for the press?")["thread"]
+    r = ask(client, "I supervise Line 3 on night shift", thread_id=tid)
+    assert r["by"]["route"]["sources"] == [] and "memory" in r["final"]["flags"]  # acknowledged, not sent to documents
+    assert client.get("/api/memory/t-user").json()["facts"]  # persisted
+    q = ask(client, "What is the lockout procedure for Line 3 night shift?", thread_id=tid)
+    assert q["by"]["route"]["sources"]  # a real question that mentions the line still reaches the documents

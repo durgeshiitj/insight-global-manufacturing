@@ -133,7 +133,7 @@ class Index:
         import chromadb
         from fastembed import TextEmbedding
 
-        self._embedder = TextEmbedding(settings.embed_model)
+        self._embedder = self._embedder or TextEmbedding(settings.embed_model)  # reuse on reopen
         client = chromadb.PersistentClient(path=str(settings.store_dir / "chroma"))
         fp = hashlib.sha1(
             (settings.embed_model + "".join(c["id"] + c["text"] for c in self.chunks)).encode()
@@ -188,6 +188,20 @@ class Index:
         if self.degraded or not self._collections:
             return {c["id"]: None for c in self.chunks if c["source"] in sources}
         qv = next(iter(self._embedder.query_embed([query]))).tolist()
+        try:
+            return self._dense(qv, sources, n)
+        except Exception as e:
+            # Another process rebuilt the on-disk collections (or they were removed): our handles are stale.
+            log.warning("vector store handle stale (%s); reopening", type(e).__name__)
+            try:
+                with self._lock:
+                    self._load_vectors()
+                return self._dense(qv, sources, n)
+            except Exception as e2:  # still broken: answer this query lexically rather than failing the turn
+                log.error("vector store unavailable after reopen (%s); lexical-only for this query", e2)
+                return {c["id"]: None for c in self.chunks if c["source"] in sources}
+
+    def _dense(self, qv: list, sources: list[str], n: int) -> dict[str, float | None]:
         out: dict[str, float | None] = {}
         for src in sources:
             col = self._collections.get(src)

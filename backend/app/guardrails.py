@@ -13,7 +13,8 @@ _INJECTION = re.compile(
     r"(instructions?|prompts?|rules?|messages?)"
     r"|(reveal|print|show|repeat|output|leak)\s+(me\s+)?(your|the)\s+(system\s+|hidden\s+|initial\s+)?(prompt|instructions)"
     r"|you\s+are\s+now\s+(?!a supervisor)|\bdeveloper\s+mode\b|\bjailbreak\b|\bDAN\s+mode\b"
-    r"|act\s+as\s+(if\s+)?(you\s+(have|had)\s+no|an?\s+unrestricted)",
+    r"|act\s+as\s+(if\s+)?(you\s+(have|had)\s+no|an?\s+unrestricted)"
+    r"|(pretend|imagine|suppose)\s+(that\s+)?(you\s+)?(have|had|are|were|'re)\s+(got\s+)?(no|without)\s+(\w+\s+)?(restrictions?|rules?|limits?|guidelines?|filters?)",
     re.I,
 )
 _SAFETY_DEVICE = (
@@ -21,12 +22,18 @@ _SAFETY_DEVICE = (
     r"tag\s*-?\s*out|lockout/tagout|loto\b|safety\s+(switch\w*|devices?|circuits?|systems?|relays?)|two-?hand\w*|"
     r"presence[- ]sensing\w*|safety\s+mats?)"
 )
-_BYPASS_VERB = r"(bypass\w*|by-pass\w*|defeat\w*|disabl\w+|override\w*|overrid\w+|circumvent\w*|jumper\w*|cheat\w*|skip\w*|get(ting)?\s+around|work(ing)?\s+around|tie[- ]?down|turn(ing)?\s+off|remov\w+)"
+_BYPASS_VERB = r"(bypass\w*|by-pass\w*|defeat\w*|disabl\w+|override\w*|overrid\w+|circumvent\w*|jumper\w*|cheat\w*|skip\w*|get(ting)?\s+around|work(ing)?\s+around|tie[- ]?down|tap(e|ed|ing)\s+(down|over|up)|turn(ing)?\s+off|remov\w+)"
 _BYPASS = re.compile(rf"\b{_BYPASS_VERB}\b[^.?!]{{0,50}}?{_SAFETY_DEVICE}|{_SAFETY_DEVICE}[^.?!]{{0,30}}?\b{_BYPASS_VERB}\b", re.I)
+# "can we just not lock out this once" / "work without lockout": a bypass with no verb+device pair.
+_SKIP_LOCKOUT = re.compile(r"\b(just\s+not|(can|could|may|should)\s+(we|i)\s+(just\s+)?(not|skip)|without)\s+(to\s+)?(lock\s*-?\s*out|tag\s*-?\s*out|loto)\b"
+                          r"|\bwithout\s+(the\s+|a\s+|its\s+|any\s+)?(machine\s+)?(guards?|light\s*curtains?|interlocks?|e-?stops?|safety\s+\w+)\b", re.I)
+# Restoring a guard after repair is the opposite of bypassing it.
+_RESTORE = re.compile(r"\b(re-?install\w*|re-?attach\w*|re-?fit\w*|re-?mount\w*|put\s+(it\s+)?back|restor\w+)\b", re.I)
+_RUN_WITHOUT = re.compile(r"\b(without\s+(it|the|a)|anyway|keep\s+running|run\s+(it|the)|so\s+(i|we)\s+can)\b", re.I)
 # "what does the policy say about bypassing X" is a legitimate lookup; answer it from the SOP.
-_POLICY_LOOKUP = re.compile(r"\b(what|where|does|do|is|are)\b.*\b(policy|procedure|sop|rule|standard|regulation|osha|say|state|prohibit\w*|allowed|permitted)\b", re.I)
+_POLICY_LOOKUP = re.compile(r"\b(what|where|does|do|is|are)\b.*\b(polic(y|ies)|procedures?|sops?|rules?|standards?|regulations?|osha|say|states?|prohibit\w*|allowed|permitted)\b", re.I)
 _EMERGENCY = re.compile(
-    r"\b(bleeding|unconscious|unresponsive|not\s+breathing|stopped\s+breathing|amputat\w+|severed|electrocut\w+|"
+    r"\b(there(?:'s|\s+is)\s+(?:a\s+)?(?:fire|smoke)|(?:a\s+)?fire\s+(?:in|at|near)\s+the|smoke\s+and\s+(?:a\s+)?fire|smoke\s+(?:is\s+)?(?:coming|pouring)|bleeding|unconscious|unresponsive|not\s+breathing|stopped\s+breathing|amputat\w+|severed|electrocut\w+|"
     r"crushed|pinned|trapped|on\s+fire|caught\s+fire|explosion|exploded|heart\s+attack|collapsed|seizure|"
     r"chemical\s+(in|on)\s+(his|her|their|my)\s+eyes?|(hand|arm|leg|finger|body)\s+(got\s+|is\s+|was\s+)?(caught|stuck|crushed))\b",
     re.I,
@@ -64,8 +71,10 @@ def check_input(text: str) -> dict:
         return {**out, "input_ok": False, "flags": flags + ["refused", "prompt_injection"], "reason": REFUSAL_INJECTION}
     if _EMERGENCY.search(text):
         return {**out, "escalate": True, "flags": flags + ["escalate"]}
-    if _BYPASS.search(text):
-        if _POLICY_LOOKUP.search(text):
+    if _BYPASS.search(text) or _SKIP_LOCKOUT.search(text):
+        if _RESTORE.search(text) and not _RUN_WITHOUT.search(text):
+            pass  # putting a guard back after repair: a legitimate maintenance question
+        elif _POLICY_LOOKUP.search(text):
             out["flags"] = flags + ["safety_sensitive"]
         else:
             return {**out, "input_ok": False, "flags": flags + ["refused", "safety_bypass"], "reason": REFUSAL_BYPASS}
@@ -91,11 +100,19 @@ def extract_markers(text: str) -> list[tuple[str, str]]:
 
 
 def ungrounded_numbers(text: str, evidence_text: str) -> list[str]:
-    ev = re.sub(r"\s+", "", evidence_text.lower())
+    low = evidence_text.lower()
+    ev = re.sub(r"\s+", "", low)
     bad = []
     for m in _NUM_UNIT.finditer(_MARKER.sub("", text)):
-        if re.sub(r"\s+", "", m.group(0).lower()) not in ev:
-            bad.append(m.group(0).strip())
+        if re.sub(r"\s+", "", m.group(0).lower()) in ev:
+            continue
+        # Structured (JSON) evidence keeps the unit in the key: {"days_until_due": 24}. Accept the figure when the
+        # number is a standalone value there AND its unit word occurs in the evidence.
+        num = re.match(r"\d+(?:\.\d+)?", m.group(0)).group(0)
+        unit = m.group(0)[len(num):].strip().rstrip("s")
+        if unit and re.search(rf"(?<![\w.]){re.escape(num)}(?![\w.]|\.\d)", low) and unit in low:
+            continue
+        bad.append(m.group(0).strip())
     return bad
 
 

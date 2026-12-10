@@ -16,11 +16,14 @@ _lock = threading.Lock()
 _ASSET = re.compile(r"\b([A-Z]{2,4}-\d{3})\b")
 _LINE = re.compile(
     r"\bI(?:'m| am)?\s+(?:supervis\w+|run\w*|manag\w+|overse\w+|lead\w*|in charge of|responsible for|work\w*\s+(?:on|in))\s+"
-    r"(?:the\s+)?(line\s*[\w-]+)(?:[,.\s]+(?:it'?s|which is|that'?s)\s+(?:the\s+)?([a-z][a-z \-]{2,30}?))?\s*(?:[.!?,]|$)",
+    r"(?:the\s+)?(line\s*[\w-]+)(?:[,.\s]+(?:it'?s|which is|that'?s)\s+(?:the\s+)?([a-z][a-z \-]{2,30}?))?"
+    r"(?=\s*(?:[.!,]|$)|\s+(?:on|during|in|at|nights?|days?|shift)\b)",
     re.I,
 )
-_SHIFT = re.compile(r"\bI(?:'m| am)?\s+(?:on|working|work)\s+(?:the\s+)?(day|night|swing|morning|afternoon|evening)\s+shift\b", re.I)
-_NAME = re.compile(r"\b(?:my name is|call me)\s+([A-Z][a-z]{1,20})\b")
+# "I'm on night shift", "I work the second shift", "I am the night shift supervisor": a statement by the user (the
+# subject "I" must be in the same clause, so "what applies on night shift?" is never stored as a fact).
+_SHIFT = re.compile(r"\bI\b[^.?!]{0,50}?\b(day|night|swing|morning|afternoon|evening|first|second|third)\s+shift\b", re.I)
+_NAME = re.compile(r"\b(?i:my name is|call me)\s+([A-Z][a-z]{1,20})\b")
 MAX_FACTS = 20
 
 
@@ -65,6 +68,8 @@ def delete_fact(user_id: str, key: str) -> bool:
 def extract_facts(text: str) -> dict[str, str]:
     """Durable facts a supervisor states about themselves. Rule-based so it is auditable and free."""
     facts: dict[str, str] = {}
+    # only statements: a sentence ending in "?" is a question, whatever it mentions
+    text = " ".join(x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if not x.rstrip().endswith("?"))
     if m := _LINE.search(text):
         line = re.sub(r"\s+", " ", m.group(1)).title().replace("Line", "Line ", 1).replace("Line  ", "Line ")
         facts["line"] = f"{line} ({m.group(2).strip()})" if m.group(2) else line

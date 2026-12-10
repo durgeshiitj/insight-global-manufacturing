@@ -295,10 +295,19 @@ Also passed: concurrency (20 threads, 20 of 20 work orders persisted), corrupt-s
 
 ---
 
-### Part C running state
+### Part C running state (as of C7)
 - Servers started in B4 were stopped; none of this session's processes are running.
 - Not done: the Plant page and the new confidence labels in a real browser (Chrome extension not connected); live-model verification of the ambiguity prompts; confidence calibration for live answers (needs an API key or the CLI backend); an automated confidence gate for hard negatives.
 - Files changed outside this session's own scope (user-approved): `backend/app/main.py`, `backend/app/graph/agents.py`, `backend/app/graph/nodes.py`, `backend/app/rag/index.py`, `backend/app/config.py`, `frontend/src/{App.tsx,ui.tsx,SidePanel.tsx,Chat.tsx,styles.css}`, `eval/datasets/tool_cases.jsonl`; new in `eval/`: `calibrate_confidence.py`, `reports/calibration.{md,json}`.
+
+## C8. Question about chunking
+
+**User:**
+> what type of chunking was used?
+
+**Assistant:** Read `app/rag/index.py` and `app/tools/docs.py` and measured the index (no edits). Answer: structure-aware chunking by document section. Documents are split on `#`/`##`/`###` headings (`docs.sections()`), one section per chunk; a section longer than 900 characters (`_MAX_CHUNK`) is split on line boundaries by `_split()`; no overlap and no sentence-level splitting. Superseded documents are skipped. Measured: 137 chunks, 62-822 characters, about 250 on average, so the 900-character cap is never hit and every chunk is one whole section. Strengths: citations point to real sections and safety steps stay together for verbatim quoting. Limits: very short sections may embed poorly, the heading is metadata (used in lexical matching) rather than part of the embedded text, and real PDFs or manuals would need page or paragraph splitting with overlap. Alternatives such as overlap or sentence splitting were not tested.
+
+**C8b. Question: has the history been updated?** The user asked to check whether this session was reflected in the file. It was not: the file was last written before C8, so this entry was added. Since C7 the eval session reconciled the labels into Parts A (orchestration), B (frontend), C (this session) and D (eval).
 
 ---
 

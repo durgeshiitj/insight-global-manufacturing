@@ -248,8 +248,20 @@ def _heuristic_route(state: AgentState) -> dict:
     }
 
 
+_QUESTIONY = re.compile(r"\?|^\s*(what|how|why|when|where|which|who|can|could|should|is|are|do|does|did|show|tell|give|list|draft|create|open|check)\b", re.I)
+
+
+def _is_profile_statement(q: str) -> bool:
+    """'I supervise Line 3 on night shift': a fact about the user, not a question. Must not depend on the LLM router,
+    which (given thread history) can reinterpret it as a document question and skip saving it."""
+    return bool(memory.extract_facts(q)) and not _QUESTIONY.search(q) and len(q.split()) <= 14
+
+
 def router(state: AgentState) -> dict:
     route = None
+    if _is_profile_statement(_question(state)):
+        route = {"sources": [], "confidence": 0.95, "needs_clarification": False, "rationale": "statement about the user, not a document question"}
+        return {"route": route, "query": _question(state), "trace": [{"type": "route", **route}]}
     if state.get("profile") and _ASKS_PROFILE.search(_question(state)):  # about the user, not the documents
         route = {"sources": [], "confidence": 0.95, "needs_clarification": False, "rationale": "question about the user's remembered profile"}
         return {"route": route, "query": _question(state), "trace": [{"type": "route", **route}]}
